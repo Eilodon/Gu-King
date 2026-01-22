@@ -1,7 +1,7 @@
 import 'package:test/test.dart';
-import 'package:prey_fury/kernel/models/wave_event.dart';
-import 'package:prey_fury/kernel/models/biome.dart';
-import 'package:prey_fury/kernel/models/ascension.dart';
+import 'package:gu_king/kernel/models/wave_event.dart';
+import 'package:gu_king/kernel/models/biome.dart';
+import 'package:gu_king/kernel/models/ascension.dart';
 
 void main() {
   group('Wave Events', () {

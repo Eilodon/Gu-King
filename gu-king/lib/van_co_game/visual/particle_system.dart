@@ -17,7 +17,7 @@ class ParticleSystemConfig {
   final int maxParticles;
   final double spawnRate;
   final double particleLifetime;
-  final Vector2 gravity;
+  final Vector2? gravity;
   final double fadeRate;
   final bool enableCollisions;
   final bool enableSpatialCulling;
@@ -26,7 +26,7 @@ class ParticleSystemConfig {
     this.maxParticles = 1000,
     this.spawnRate = 60.0,
     this.particleLifetime = 2.0,
-    this.gravity = Vector2(0, 98.0),
+    this.gravity,
     this.fadeRate = 1.0,
     this.enableCollisions = true,
     this.enableSpatialCulling = true,
@@ -99,7 +99,7 @@ class Particle {
       case ParticleType.lightning: return Colors.cyan;
       case ParticleType.smoke: return Colors.grey.withOpacity(0.5);
       case ParticleType.explosion: return Colors.red;
-      case ParticleType.heal: = Colors.green;
+      case ParticleType.heal: return Colors.green;
       case ParticleType.poison: return Colors.purple;
     }
   }
@@ -119,7 +119,7 @@ class Particle {
     rotation += rotationSpeed * dt;
 
     // Size animation
-    size *= (1.0 - fadeRate * dt);
+    size *= (1.0 - 0.1 * dt); // Fade rate
 
     // Deactivate if dead
     if (lifetime <= 0 || size <= 0.1) {
@@ -156,7 +156,7 @@ class ParticleEmitter extends Component {
   
   // Performance optimization
   final List<Particle> activeParticles = [];
-  final Rect cullingBounds = Rect.zero;
+  Rect cullingBounds = Rect.zero;
   
   ParticleEmitter({
     required this.config,
@@ -342,7 +342,7 @@ class ParticleEmitter extends Component {
     for (final particle in particles) {
       if (!particle.isActive) continue;
       
-      particle.update(dt, config.gravity);
+      particle.update(dt, config.gravity ?? Vector2.zero());
       
       // Spatial culling
       if (config.enableSpatialCulling && !_isInCullingBounds(particle)) {
@@ -425,8 +425,12 @@ class ParticleEmitter extends Component {
 
   /// Update culling bounds for optimization
   void updateCullingBounds(Rect bounds) {
-    cullingBounds.setBounds(bounds.left - 50, bounds.top - 50, 
-                          bounds.right + 50, bounds.bottom + 50);
+    cullingBounds = Rect.fromLTRB(
+      bounds.left - 50, 
+      bounds.top - 50,
+      bounds.right + 50, 
+      bounds.bottom + 50,
+    );
   }
 
   /// Get performance metrics

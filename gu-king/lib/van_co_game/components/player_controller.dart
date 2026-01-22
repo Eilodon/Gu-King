@@ -7,6 +7,7 @@
 /// - Touch controls for mobile
 
 import 'dart:math';
+import 'dart:ui';
 
 import 'package:flame/components.dart';
 import 'package:flutter/gestures.dart';
@@ -439,7 +440,7 @@ class EjectedMassComponent extends PositionComponent {
   }
 
   @override
-  void render(canvas) {
+  void render(Canvas canvas) {
     final paint = Paint()..color = const Color(0xFF8BC34A);
     canvas.drawCircle(
       Offset(size.x / 2, size.y / 2),

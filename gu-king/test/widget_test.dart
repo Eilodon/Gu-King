@@ -8,12 +8,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:gu_king/main.dart';
+import 'package:gu_king/van_co_game/van_co_game.dart';
 
 void main() {
   testWidgets('Gu King App smoke test', (WidgetTester tester) async {
     // Build our app and trigger a frame.
-    await tester.pumpWidget(const GuKingApp());
+    await tester.pumpWidget(const VanCoGameWidget());
 
     // Verify that the app builds successfully
     expect(find.byType(MaterialApp), findsOneWidget);

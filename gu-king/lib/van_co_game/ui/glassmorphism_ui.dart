@@ -7,6 +7,7 @@
 /// - Responsive layouts
 /// - Accessibility support
 
+import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../kernel/models/ngu_hanh_faction.dart';
@@ -43,9 +44,9 @@ class GlassConfig {
   /// Dark theme glass
   static const GlassConfig dark = GlassConfig(
     blur: 8.0,
-    opacity = 0.05,
-    borderOpacity = 0.15,
-    borderRadius = 16.0,
+    opacity: 0.05,
+    borderOpacity: 0.15,
+    borderRadius: 16.0,
     borderColor: Colors.white24,
   );
 
@@ -533,8 +534,14 @@ class GlassHUDPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     return GlassCard(
       faction: faction,
-      config: GlassConfig.faction(faction),
-      padding: padding ?? const EdgeInsets.all(16),
+      config: GlassConfig(
+        blur: 15.0,
+        opacity: 0.12,
+        borderOpacity: 0.4,
+        borderRadius: 20.0,
+        borderColor: NguHanhRegistry.get(faction).primaryColor,
+        padding: padding ?? const EdgeInsets.all(16),
+      ),
       animate: animate,
       child: child,
     );

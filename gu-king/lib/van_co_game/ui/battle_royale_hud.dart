@@ -417,7 +417,7 @@ class BattleRoyaleHud extends StatelessWidget {
         borderRadius: BorderRadius.circular(8),
         child: CustomPaint(
           painter: MinimapPainter(
-            playerPosition: Vector2(playerCritter.x, playerCritter.y),
+            playerPosition: HudVector2(playerCritter.x, playerCritter.y),
             zoneRadius: gameState.currentZoneRadius,
             maxRadius: BattleRoyaleManager.mapRadius,
             phaseColor: _getPhaseColor(),
@@ -533,7 +533,7 @@ class KillFeedEntry {
 
 /// Minimap painter
 class MinimapPainter extends CustomPainter {
-  final Vector2 playerPosition;
+  final HudVector2 playerPosition;
   final double zoneRadius;
   final double maxRadius;
   final Color phaseColor;
@@ -603,16 +603,16 @@ class MinimapPainter extends CustomPainter {
   }
 }
 
-/// Simple Vector2 for position
-class Vector2 {
+/// Simple HudVector2 for position (named to avoid conflict with flame's Vector2)
+class HudVector2 {
   final double x;
   final double y;
 
-  const Vector2(this.x, this.y);
+  const HudVector2(this.x, this.y);
 
   @override
   bool operator ==(Object other) =>
-      other is Vector2 && x == other.x && y == other.y;
+      other is HudVector2 && x == other.x && y == other.y;
 
   @override
   int get hashCode => Object.hash(x, y);

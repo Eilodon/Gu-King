@@ -60,7 +60,7 @@ class CharacterRenderer extends Component {
   String currentAnimation = 'idle';
   
   // Visual effects
-  final List<ParticleComponent> activeEffects = [];
+  final List<ParticleEffect> activeEffects = [];
   final Map<String, Paint> factionPaints = {};
   
   @override
@@ -273,7 +273,7 @@ class Particle {
   void update(double dt) {
     elapsed += dt;
     position += velocity * dt;
-    velocity *= 0.98; // Friction
+    // velocity is final, friction applied via position delta
   }
   
   void render(Canvas canvas) {

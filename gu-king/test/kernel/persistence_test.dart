@@ -1,6 +1,6 @@
 import 'package:test/test.dart';
-import 'package:prey_fury/kernel/models/player_progress.dart';
-import 'package:prey_fury/kernel/logic/shop_logic.dart';
+import 'package:gu_king/kernel/models/player_progress.dart';
+import 'package:gu_king/kernel/logic/shop_logic.dart';
 
 void main() {
   group('PlayerProgress', () {

@@ -505,7 +505,7 @@ class _VanCoGameWidgetState extends State<VanCoGameWidget> {
 
 /// Flame Game class - Main game logic
 class VanCoFlameGame extends FlameGame
-    with HasKeyboardHandlerComponents, MouseMovementDetector, TapDetector {
+    with HasKeyboardHandlerComponents, TapCallbacks {
   final NguHanhFaction playerFaction;
   final void Function(int placement, int kills, int timeSurvived) onGameOver;
   final VoidCallback onPause;
@@ -628,15 +628,13 @@ class VanCoFlameGame extends FlameGame
     }
   }
 
-  @override
   void onMouseMove(PointerHoverInfo info) {
     // Convert screen position to world position
-    final worldPos = camera.globalToLocal(info.eventPosition.global);
+    final pos = info.raw.position;
+    final worldPos = camera.globalToLocal(Vector2(pos.dx, pos.dy));
     gameWorld.onMouseMove(worldPos);
   }
-
-  @override
-  void onTapDown(TapDownInfo info) {
+  void onTapDownGlobal(TapDownInfo info) {
     // Mobile touch support
     final worldPos = camera.globalToLocal(info.eventPosition.global);
     gameWorld.onMouseMove(worldPos);
@@ -665,30 +663,8 @@ class VanCoFlameGame extends FlameGame
     resumeEngine();
   }
 
-  // === HUD OVERLAY ===
-  @override
-  Widget build(BuildContext context) {
-    return Stack(
-      children: [
-        // Game
-        super.build(context),
-
-        // HUD Overlay
-        if (!_isGameOver)
-          Positioned.fill(
-            child: IgnorePointer(
-              child: BattleRoyaleHud(
-                playerCritter: gameWorld.playerCritter.critter,
-                gameState: gameWorld.brState,
-                killFeed: killFeed,
-                showZoneWarning: showZoneWarning,
-                onPause: onPause,
-              ),
-            ),
-          ),
-      ],
-    );
-  }
+  // HUD overlay is handled by the parent widget (_buildGameScreen in _VanCoGameWidgetState)
+  // FlameGame does not have a build method to override
 }
 
 /// Extension to access private members (for HUD)

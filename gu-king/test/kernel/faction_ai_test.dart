@@ -1,8 +1,8 @@
 import 'package:test/test.dart';
-import 'package:prey_fury/kernel/models/faction.dart';
-import 'package:prey_fury/kernel/models/prey.dart';
-import 'package:prey_fury/kernel/models/grid_point.dart';
-import 'package:prey_fury/kernel/logic/faction_ai.dart';
+import 'package:gu_king/kernel/models/faction.dart';
+import 'package:gu_king/kernel/models/prey.dart';
+import 'package:gu_king/kernel/models/grid_point.dart';
+import 'package:gu_king/kernel/logic/faction_ai.dart';
 
 void main() {
   group('Faction Registry', () {

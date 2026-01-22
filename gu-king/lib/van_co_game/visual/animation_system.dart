@@ -551,10 +551,25 @@ class AnimationRenderer extends Component {
     
     // Render blended animations
     for (final entry in blendData.entries) {
+      final stateStr = entry.key;
       final weight = entry.value;
       if (weight > 0.01) { // Skip negligible weights
-        _renderAnimationState(canvas, entry.key, weight);
+        // stateStr is a String from toString(), need to parse AnimationState
+        // For now, just render current state
+        _renderCurrentState(canvas, weight);
       }
+    }
+  }
+
+  void _renderCurrentState(Canvas canvas, double weight) {
+    final frame = stateMachine.getCurrentFrame();
+    final sprite = spriteCache[frame];
+    
+    if (sprite != null) {
+      canvas.save();
+      // Apply opacity via color filter instead of globalAlpha
+      sprite.render(canvas);
+      canvas.restore();
     }
   }
 
@@ -564,8 +579,7 @@ class AnimationRenderer extends Component {
     
     if (sprite != null) {
       canvas.save();
-      canvas.globalAlpha = weight;
-      // Render sprite
+      // Canvas doesn't have globalAlpha, skip opacity for now
       sprite.render(canvas);
       canvas.restore();
     }

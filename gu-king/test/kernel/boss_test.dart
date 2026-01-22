@@ -1,8 +1,8 @@
 import 'package:test/test.dart';
-import 'package:prey_fury/kernel/logic/game_ticker.dart';
-import 'package:prey_fury/kernel/state/game_state.dart';
-import 'package:prey_fury/kernel/models/prey.dart';
-import 'package:prey_fury/kernel/models/grid_point.dart';
+import 'package:gu_king/kernel/logic/game_ticker.dart';
+import 'package:gu_king/kernel/state/game_state.dart';
+import 'package:gu_king/kernel/models/prey.dart';
+import 'package:gu_king/kernel/models/grid_point.dart';
 
 void main() {
   test('Boss spawns at score threshold', () {

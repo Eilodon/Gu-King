@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:prey_fury/kernel/actions/user_intent.dart';
-import 'package:prey_fury/kernel/logic/game_ticker.dart';
-import 'package:prey_fury/kernel/models/grid_point.dart';
-import 'package:prey_fury/kernel/state/game_state.dart';
+import 'package:gu_king/kernel/actions/user_intent.dart';
+import 'package:gu_king/kernel/logic/game_ticker.dart';
+import 'package:gu_king/kernel/models/grid_point.dart';
+import 'package:gu_king/kernel/state/game_state.dart';
 
 void main() {
   group('Kernel: GameTicker', () {

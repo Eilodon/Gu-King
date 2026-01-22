@@ -8,6 +8,7 @@
 /// - Hot reloading support
 
 import 'dart:io';
+import 'dart:math';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
@@ -123,8 +124,8 @@ class TextureAtlas {
     
     return Sprite(
       atlas,
-      position: region.topLeft,
-      size: region.size,
+      srcPosition: Vector2(region.left, region.top),
+      srcSize: Vector2(region.width, region.height),
     );
   }
 }
@@ -365,7 +366,8 @@ class AssetManager extends Component {
     if (!settings.enableCompression) return asset;
 
     final metadata = assetRegistry[path];
-    
+    if (metadata == null) return asset;
+
     switch (metadata.type) {
       case AssetType.image:
       case AssetType.sprite:

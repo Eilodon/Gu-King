@@ -1,6 +1,6 @@
 import 'package:test/test.dart';
-import 'package:prey_fury/kernel/models/mutation_type.dart';
-import 'package:prey_fury/kernel/logic/mutation_logic.dart';
+import 'package:gu_king/kernel/models/mutation_type.dart';
+import 'package:gu_king/kernel/logic/mutation_logic.dart';
 
 void main() {
   group('Mutation Registry', () {
