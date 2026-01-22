@@ -1,5 +1,4 @@
-# Flutter
-*.dart
+# Flutter build artifacts
 .dart_tool/
 .flutter-plugins
 .flutter-plugins-dependencies
